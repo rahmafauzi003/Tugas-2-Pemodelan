@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="desktop-container">
+    <div class="desktop-grid">
+
+        <!-- KIRI -->
+        <div class="card">
+            <h1 class="calc-title">Queueing Theory Calculator</h1>
+            <p class="calc-subtitle">Hasil perhitungan manual model antrian \(M/M/2\).</p>
+
+            <div class="section">
+                <div class="section-title">Input</div>
+
+                <div class="row">
+                    <div class="row-label">Waktu antar kedatangan (menit)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(interarrival) }}" readonly>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Waktu pelayanan per pelayan (menit)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(service) }}" readonly>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">M/M/2 results</div>
+
+                <div class="row">
+                    <div class="row-label">λ (pelanggan/menit)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(manual.lambda_rate_per_min) }}" readonly>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">μ (pelanggan/menit)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(manual.mu_rate_per_min) }}" readonly>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Traffic intensity (ρ)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(manual.rho) }}" readonly>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Average time in system (W) (menit)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(manual.W_min) }}" readonly>
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Time in queue (Wq) (menit)</div>
+                    <input class="row-input" value="{{ " %.6g"|format(manual.Wq_min) }}" readonly>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Penjelasan</div>
+                <div class="note">
+                    <ul style="margin:0; padding-left:18px;">
+                        {% for line in explanation %}
+                        <li>{{ line }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="btn secondary" href="/">Back</a>
+            </div>
+        </div>
+
+        <!-- KANAN -->
+        <div class="card wide">
+            <div class="section">
+                <div class="section-title">Solution (step-by-step)</div>
+
+                <div class="solution-box">
+                    <div class="solution-head">Solution will be displayed step by step</div>
+
+                    <ol class="solution-list">
+                        {% for s in steps_math %}
+                        <li class="solution-item">
+                            <div class="solution-item-title">{{ loop.index }}. {{ s.title }}</div>
+                            <div class="solution-math">
+                                \[ {{ s.latex | safe }} \]
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

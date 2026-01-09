@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="desktop-container">
+    <div class="card" style="max-width:460px; margin:0 auto;">
+        <h1 class="calc-title">Queueing Theory Calculator</h1>
+        <p class="calc-subtitle">Masukkan waktu (menit) untuk menghitung metrik antrian \(M/M/2\).</p>
+
+        {% if error %}
+        <div class="alert">⚠️ {{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/calculate">
+            <div class="section">
+                <div class="section-title">Input</div>
+
+                <div class="row">
+                    <div class="row-label">Waktu antar kedatangan (menit)</div>
+                    <input class="row-input" type="number" step="any" name="interarrival" required
+                        placeholder="misal: 4" value="{{ interarrival if interarrival is not none else '' }}">
+                </div>
+
+                <div class="row">
+                    <div class="row-label">Waktu pelayanan per pelayan (menit)</div>
+                    <input class="row-input" type="number" step="any" name="service" required placeholder="misal: 3"
+                        value="{{ service if service is not none else '' }}">
+                </div>
+            </div>
+
+            <button class="btn" type="submit">Calculate</button>
+
+            <div class="note">
+                Sistem stabil jika \( \rho < 1 \). Jika \( \rho \ge 1 \), maka W dan Wq tidak terdefinisi. </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

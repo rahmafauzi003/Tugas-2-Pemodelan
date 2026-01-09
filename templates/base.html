@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{{ title if title else "M/M/2 Queue Calculator" }}</title>
+
+    <!-- cache-buster biar CSS gak nyangkut -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+
+    <!-- MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" defer></script>
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <div class="brand">
+                <span class="brand-logo">Q2</span>
+                <div class="brand-text">
+                    <span class="brand-title">M/M/2 Queueing Calculator</span>
+                    <span class="brand-subtitle">Analisis antrian dua pelayan secara interaktif</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="site-main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <span>Model Antrian M/M/2 &bull; Dibuat untuk simulasi dan pembelajaran</span>
+        </footer>
+    </div>
+</body>
+
+</html>
